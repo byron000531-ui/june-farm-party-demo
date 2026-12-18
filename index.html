@@ -226,7 +226,12 @@ body:has(#unfolded:not([hidden]))[data-place=walk] #line{top:auto;bottom:17%}
 .souvenir #caption{bottom:12.5%;font-size:clamp(17px,1.4vw,24px)}
 .souvenir #sub{display:flex;justify-content:center;align-items:center;gap:10px;bottom:max(4%,env(safe-area-inset-bottom));opacity:1}
 .souvenir #sub button,#stay{border-radius:30px;letter-spacing:.04em;background:#392313ae;color:#fff4d9;border:1px solid #fff2cb88;min-height:42px;font-size:15px;padding:8px 20px;box-shadow:0 3px 18px #1a0b0522}
-.souvenir #sub #to-cottage,.souvenir #sub #save{background:#fff1cf;color:#693118}
+.souvenir #sub #to-cottage,.souvenir #sub #put-back{background:#fff1cf;color:#693118}
+#sub .return-path{display:inline-block;font-weight:500;font-size:15px;letter-spacing:.05em;margin-right:14px}
+#steps{font-variant-numeric:tabular-nums;color:#fff0bb;font-size:18px}
+#sub #done-browsing{background:#fff1d5;color:#5b311d;padding:7px 23px;border-radius:32px;letter-spacing:.06em}
+body[data-place=cottage]:has(#done-browsing) #caption{bottom:calc(max(4%,5vh) + 48px)}
+@media(orientation:portrait){body[data-place=cottage]:has(#done-browsing) #caption{bottom:calc(6.5vh + 49px)}}
 .souvenir #sub button:hover,#stay:hover{background:#6d331cea}
 body.souvenir:has([data-id=lower]) #line{top:3.4%;max-width:min(92vw,900px)}
 body[data-place=cottage]:has(#stay) #caption{bottom:calc(4% + 53px)}
@@ -251,12 +256,12 @@ body[data-place=cottage]:has(#stay) #sub{bottom:4%}
  .souvenir #sub button,#stay{font-size:14px;padding:5px 14px;min-height:33px}
  body.souvenir:has([data-id=lower]) #line{top:1.3%;font-size:14px}
 }
-</style><link rel="preload" as="script" href="./farm.js?v=b158a2fbe"></head>
+</style><link rel="preload" as="script" href="./farm.js?v=8b014f0dd"></head>
 <body><canvas id="world" aria-label="娜娜的农场派对"></canvas><div id="vignette"></div>
 <div id="objects"></div><header><div id="title"></div><div id="tools"></div></header>
 <div id="caption" role="status"></div><div id="sub"></div><div id="hint"></div>
 <div id="aside"></div>
 <div id="stick" aria-label="移动摇杆"><i></i></div><div id="loader"><i>June 15</i><span>正把阳光铺进果园…</span></div>
 <script>window.addEventListener('error',()=>{if(!document.body.classList.contains('ready'))document.querySelector('#loader span').textContent='请用支持 WebGL 2 的 Chrome 或 Safari 打开，开启硬件加速后重试'})</script>
-<script>(function(i,a){window.art={},window.loadedPacks=0;const n=document.querySelector("#loader span"),t=new Set,e=document.createElement("button");e.type="button",e.style.cssText="pointer-events:auto;margin:16px auto 0;padding:10px 18px;border:1px solid #e2cea1;color:#ffedcd;border-radius:30px;background:#4e3724;cursor:pointer",e.textContent="\u7EE7\u7EED\u52A0\u8F7D",e.onclick=()=>{const o=[...t];t.clear(),e.remove(),n.textContent="\u6B63\u5728\u63A5\u56DE\u519C\u573A\u2026",o.forEach(c=>c())},window.addEventListener("online",()=>{t.size&&e.click()});function l(o){return new Promise(c=>{function s(d){const r=document.createElement("script");r.src=o+(d>0?(o.includes("?")?"&":"?")+"retry="+d:""),r.onload=()=>{t.size?n.textContent="\u6709\u4E9B\u4E1C\u897F\u8FD8\u6CA1\u5230\uFF0C\u63A5\u7740\u52A0\u8F7D\u5C31\u597D":o!==a&&(n.textContent="\u6B63\u5728\u5E03\u7F6E\u6D3E\u5BF9\u3000"+window.loadedPacks+" / "+i.length),c()},r.onerror=()=>{r.remove(),d<2?(n.textContent="\u7F51\u7EDC\u6709\u4E9B\u6162\uFF0C\u6B63\u5728\u91CD\u65B0\u8FDE\u63A5\u2026",setTimeout(()=>s(d+1),d?2400:750)):(t.add(()=>s(0)),n.textContent="\u8FDE\u63A5\u4E2D\u65AD\u4E86\uFF0C\u5DF2\u52A0\u8F7D\u7684\u5185\u5BB9\u8FD8\u5728",document.getElementById("loader").appendChild(e))},document.head.appendChild(r)}s(0)})}Promise.all(i.map(l)).then(()=>l(a))})(["./orchard.js","./sunday.js","./picnic.js","./album.js"],"./farm.js?v=b158a2fbe");
+<script>(function(i,a){window.art={},window.loadedPacks=0;const n=document.querySelector("#loader span"),t=new Set,e=document.createElement("button");e.type="button",e.style.cssText="pointer-events:auto;margin:16px auto 0;padding:10px 18px;border:1px solid #e2cea1;color:#ffedcd;border-radius:30px;background:#4e3724;cursor:pointer",e.textContent="\u7EE7\u7EED\u52A0\u8F7D",e.onclick=()=>{const o=[...t];t.clear(),e.remove(),n.textContent="\u6B63\u5728\u63A5\u56DE\u519C\u573A\u2026",o.forEach(c=>c())},window.addEventListener("online",()=>{t.size&&e.click()});function l(o){return new Promise(c=>{function s(d){const r=document.createElement("script");r.src=o+(d>0?(o.includes("?")?"&":"?")+"retry="+d:""),r.onload=()=>{t.size?n.textContent="\u6709\u4E9B\u4E1C\u897F\u8FD8\u6CA1\u5230\uFF0C\u63A5\u7740\u52A0\u8F7D\u5C31\u597D":o!==a&&(n.textContent="\u6B63\u5728\u5E03\u7F6E\u6D3E\u5BF9\u3000"+window.loadedPacks+" / "+i.length),c()},r.onerror=()=>{r.remove(),d<2?(n.textContent="\u7F51\u7EDC\u6709\u4E9B\u6162\uFF0C\u6B63\u5728\u91CD\u65B0\u8FDE\u63A5\u2026",setTimeout(()=>s(d+1),d?2400:750)):(t.add(()=>s(0)),n.textContent="\u8FDE\u63A5\u4E2D\u65AD\u4E86\uFF0C\u5DF2\u52A0\u8F7D\u7684\u5185\u5BB9\u8FD8\u5728",document.getElementById("loader").appendChild(e))},document.head.appendChild(r)}s(0)})}Promise.all(i.map(l)).then(()=>l(a))})(["./orchard.js","./sunday.js","./picnic.js","./album.js"],"./farm.js?v=8b014f0dd");
 </script></body></html>
